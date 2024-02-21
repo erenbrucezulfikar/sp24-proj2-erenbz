@@ -24,7 +24,7 @@ loop_start:
     lw t2, 0(t1)
     blt t2, x0, set_zero
     
-loop_continu
+loop_continue:
     addi t0, t0, 1
     addi t1, t1, 4
     j loop_start
