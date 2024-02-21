@@ -13,6 +13,7 @@
 #     this function terminates the program with error code 36
 # ==============================================================================
 relu:
+
     # Prologue
     bge x0, a1, early_exit
     mv t0, x0
