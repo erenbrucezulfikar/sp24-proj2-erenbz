@@ -13,26 +13,31 @@
 #     this function terminates the program with error code 36
 # ==============================================================================
 relu:
-    addi a5, x0, 1
-    bge a1, a5, loop_start
-    li a0, 36
-    j exit
 
+    # Prologue
+    bge x0, a1, early_exit
+    mv t0, x0
+    mv t1, a0
+     
 loop_start:
-    add a4, x0, x0
-    addi a5, x0, 4
-    add a6, x0, a0
-
+    beq t0, a1, loop_end
+    lw t2, 0(t1)
+    blt t2, x0, set_zero
+    
 loop_continue:
-    beq a1, a4, loop_end
-    lw t3, 0(a6)
-    bge t3, x0, loop_continue
-    sw x0, 0(a6)
-    j loop_continue
+    addi t0, t0, 1
+    addi t1, t1, 4
+    j loop_start
 
 loop_end:
+    # Epilogue
     jr ra
+    
+set_zero:
+    sw x0, 0(t1)
+    j loop_continue
 
-exit:
+early_exit:
     li a0, 36
     j exit
+  
