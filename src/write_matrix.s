@@ -53,9 +53,9 @@ write_matrix:
     sw s2 0(sp)
     sw s3 4(sp) 
 
-    addi a0, s4, 0            # Set file descriptor for fwrite function
-    addi a1, sp, 0            # Set a1 to point to the data (rows and cols) on the stack
-    li a2, 2             # Set a2 to 2, indicating two elements (row and col) are to be written
+    addi a0, s4, 0            
+    addi a1, sp, 0            
+    li a2, 2             
     li a3, 4   
     jal ra fwrite 
     
